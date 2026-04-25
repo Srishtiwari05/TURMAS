@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TURMAS - Operator Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>TURMAS Operator</h1></div>
+    <div class="nav-links">
+      <div id="status-indicator"><span class="dot online" id="conn-dot"></span> <span id="conn-text">Online</span></div>
+      <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Live Coach Map</h2>
+    <div id="map"></div>
+
+    <div style="background: var(--card-bg); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+      <h3>Report Breakdown Incident</h3>
+      <form id="incidentForm" style="margin-top: 1rem;">
+        <div class="form-group">
+          <label>Coach ID</label>
+          <input type="text" id="inc-coachId" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="inc-desc" rows="3" required></textarea>
+        </div>
+        <div class="form-group" style="display:flex; gap:1rem;">
+           <div style="flex:1;">
+             <label>Lat</label>
+             <input type="number" step="any" id="inc-lat" required>
+           </div>
+           <div style="flex:1;">
+             <label>Lng</label>
+             <input type="number" step="any" id="inc-lng" required>
+           </div>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="getCurrentLocation()">Use Current GPS</button>
+        <button type="submit" class="btn btn-danger" style="margin-top: 10px;">Report Incident</button>
+      </form>
+    </div>
+    
+    <h2 style="margin-top: 2rem;">Active Recoveries</h2>
+    <table id="recoveryTable">
+      <thead>
+        <tr><th>Coach ID</th><th>Date</th><th>Status</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/operator.js"></script>
+</body>
+</html>

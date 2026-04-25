@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TURMAS - Offline Queue Manager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>TURMAS System - Offline Queue</h1></div>
+    <div class="nav-links">
+      <div id="status-indicator"><span class="dot online" id="conn-dot"></span> <span id="conn-text">Online</span></div>
+      <button class="btn btn-primary" onclick="window.history.back()">Back</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Pending Offline Actions</h2>
+    <p>These actions will automatically sync when you are back online, or you can try forcing a sync below.</p>
+    <button class="btn btn-success" onclick="syncOfflineQueue()">Force Sync Now</button>
+    
+    <table id="queueTable">
+      <thead>
+        <tr><th>Action Type</th><th>Method</th><th>Endpoint</th><th>Time Queued</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      updateOnlineStatus();
+      loadQueue();
+    });
+
+    function loadQueue() {
+      const request = indexedDB.open("TurmasOfflineDB", 1);
+      request.onsuccess = event => {
+        const db = event.target.result;
+        const tx = db.transaction("syncQueue", "readonly");
+        const store = tx.objectStore("syncQueue");
+        const getAll = store.getAll();
+        
+        getAll.onsuccess = () => {
+          const tbody = document.getElementById('queueTable').querySelector('tbody');
+          tbody.innerHTML = getAll.result.map(a => `
+            <tr>
+              <td>Manual Update</td>
+              <td>${a.method}</td>
+              <td>${a.endpoint}</td>
+              <td>${new Date(a.timestamp).toLocaleString()}</td>
+            </tr>
+          `).join('');
+          if(getAll.result.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4">No pending offline actions.</td></tr>';
+          }
+        };
+      };
+    }
+  </script>
+</body>
+</html>

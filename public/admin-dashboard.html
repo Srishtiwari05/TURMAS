@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TURMAS - Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>TURMAS Admin</h1></div>
+    <div class="nav-links">
+      <div id="status-indicator"><span class="dot online" id="conn-dot"></span> <span id="conn-text">Online</span></div>
+      <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>Total Coaches</h3>
+        <p id="stat-coaches">0</p>
+      </div>
+      <div class="card">
+        <h3>Active Recoveries</h3>
+        <p id="stat-active">0</p>
+      </div>
+      <div class="card">
+        <h3>Completed Recoveries</h3>
+        <p id="stat-completed">0</p>
+      </div>
+      <div class="card">
+        <h3>Total Affiliates</h3>
+        <p id="stat-affiliates">0</p>
+      </div>
+    </div>
+
+    <h2>Live Map</h2>
+    <div id="map"></div>
+
+    <h2>Pending Affiliates</h2>
+    <table id="affiliateTable">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Action</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    
+    <h2 style="margin-top: 2rem;">Recovery Requests</h2>
+    <table id="recoveryTable">
+      <thead>
+        <tr><th>Coach ID</th><th>Reported By</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
